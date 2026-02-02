@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Smart Energy Monitor - Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">Smart Energy Monitor</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Dashboard</a></li>
+      <li><a href="rooms.html">Rooms</a></li>
+      <li><a href="devices.html">Devices</a></li>
+      <li><a href="sensors.html">Sensors</a></li>
+      <li><a href="consumption.html">Consumption</a></li>
+      <li><a href="alerts.html">Alerts</a></li>
+      <li><a href="bills.html">Bills</a></li>
+      <li><a href="rules.html">Automation Rules</a></li>
+    </ul>
+  </nav>
+
+  <!-- Dashboard content -->
+  <main class="dashboard">
+    <h1>Dashboard</h1>
+    <div class="cards">
+      <div class="card"><span>Total Devices</span>
+        <h2 id="card-devices">--</h2>
+      </div>
+      <div class="card"><span>Active Rooms</span>
+        <h2 id="card-rooms">--</h2>
+      </div>
+      <div class="card"><span>Today Units</span>
+        <h2 id="card-units">--</h2>
+      </div>
+      <div class="card"><span>Pending Bills</span>
+        <h2 id="card-bills">--</h2>
+      </div>
+    </div>
+
+    <section class="charts">
+      <canvas id="consumptionChart"></canvas>
+    </section>
+
+    <section class="alerts">
+      <h2>Recent Alerts</h2>
+      <ul id="alertsList"></ul>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>

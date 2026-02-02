@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>I/O Demo — Smart Energy Monitor</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --brand-red: #c0392b;
+            --dark-bg: #2c3e50;
+            --light-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f7f7f7;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            color: var(--dark-bg);
+            margin-bottom: 1rem;
+        }
+
+        h3 {
+            color: var(--brand-red);
+            margin-bottom: 0.8rem;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        form label {
+            font-weight: 600;
+            display: block;
+            margin-top: 0.8rem;
+            color: var(--dark-bg);
+        }
+
+        input,
+        select {
+            width: 100%;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            padding: 0.6rem;
+            margin-top: 0.3rem;
+            transition: 0.2s ease;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: var(--brand-red);
+            box-shadow: 0 0 4px rgba(192, 57, 43, 0.3);
+            outline: none;
+        }
+
+        button {
+            background: var(--brand-red);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 0.6rem 1.3rem;
+            margin-top: 1rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.2s ease;
+        }
+
+        button:hover {
+            opacity: 0.9;
+            transform: scale(1.02);
+        }
+
+        .panel {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .form-grid div {
+            display: flex;
+            flex-direction: column;
+        }
+
+        #ioLog {
+            background: #f8f8f8;
+            border-radius: 8px;
+            padding: 1rem;
+            font-family: monospace;
+            border: 1px solid #eee;
+            color: #333;
+        }
+
+        .nav-links a.active {
+            color: var(--brand-red);
+            font-weight: 600;
+            border-bottom: 2px solid var(--brand-red);
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">Smart Energy Monitor</div>
+        <ul class="nav-links">
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="rooms.html">Rooms</a></li>
+            <li><a href="devices.html">Devices</a></li>
+            <li><a href="sensors.html">Sensors</a></li>
+            <li><a href="consumption.html">Consumption</a></li>
+            <li><a href="alerts.html">Alerts</a></li>
+            <li><a href="bills.html">Bills</a></li>
+            <li><a href="automation.html">Automation Rules</a></li>
+            <li><a href="input-output.html" class="active">I/O Demo</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <h1>Input → Output Demo</h1>
+
+        <section class="panel">
+            <h3>Simulate Sensor Input</h3>
+            <form id="ioForm" class="form-grid">
+                <div>
+                    <label>Sensor</label>
+                    <select id="ioSensor"></select>
+                </div>
+                <div>
+                    <label>Value</label>
+                    <input id="ioValue" type="text" placeholder="e.g., 1 (motion) or 24.5 (temp)">
+                </div>
+                <div style="align-self: end;">
+                    <button type="submit">Send Input</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="panel">
+            <h3>Output / Effects</h3>
+            <div id="ioLog" style="min-height:120px;">No activity yet.</div>
+        </section>
+    </main>
+
+    <script>
+        const storage = {
+            get: (key, def = []) => JSON.parse(localStorage.getItem(key)) || def,
+            set: (key, val) => localStorage.setItem(key, JSON.stringify(val))
+        };
+
+        function loadSensorsForIO() {
+            const sensors = storage.get('sensors', []);
+            const sel = document.getElementById('ioSensor');
+            sel.innerHTML = '';
+            sensors.forEach((s, i) => sel.innerHTML += `<option value="${i}">${s.name} (${s.type})</option>`);
+            if (sensors.length === 0) {
+                sel.innerHTML = '<option value="">No sensors available — please add one in Sensors page.</option>';
+            }
+        }
+
+        document.getElementById('ioForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const idx = document.getElementById('ioSensor').value;
+            const val = document.getElementById('ioValue').value.trim();
+            const sensors = storage.get('sensors', []);
+            const log = document.getElementById('ioLog');
+
+            if (idx === '' || !sensors[idx]) {
+                alert('Please select a sensor first or create one in Sensors page.');
+                return;
+            }
+
+            sensors[idx].value = val;
+            storage.set('sensors', sensors);
+
+            let msg = `Sensor "${sensors[idx].name}" received value: ${val}`;
+
+            // Simple demo: if motion==1, turn on first light
+            if (sensors[idx].type === 'motion' && (val === '1' || val.toLowerCase() === 'true')) {
+                const devices = storage.get('devices', []);
+                const target = devices.find(d => d.type === 'light') || devices[0];
+                if (target) {
+                    target.status = 'ON';
+                    storage.set('devices', devices);
+                    msg += ` → Action: Turned ON device "${target.name}".`;
+                } else {
+                    msg += ' → No device found to control.';
+                }
+            }
+
+            const entry = document.createElement('div');
+            entry.textContent = `${new Date().toLocaleTimeString()} — ${msg}`;
+            log.prepend(entry);
+        });
+
+        loadSensorsForIO();
+    </script>
+</body>
+
+</html>

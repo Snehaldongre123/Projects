@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Register — Smart Energy Monitor</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+  <div style="max-width:520px;margin:80px auto">
+    <div class="panel">
+      <h2>Create an account</h2>
+      <form id="regForm">
+        <label>Username</label><input id="regUser" type="text" required>
+        <label>Email</label><input id="regEmail" type="email" required>
+        <label>Password</label><input id="regPass" type="password" required>
+        <div style="margin-top:10px" class="row">
+          <button class="primary" type="submit">Register</button>
+          <button class="ghost" type="button" onclick="location.href='login.html'">Back to Login</button>
+        </div>
+      </form>
+    </div>
+    <div style="text-align:center;margin-top:10px;color:var(--muted)">This demo does not create real accounts. It’s for UI presentation only.</div>
+  </div>
+
+  <script>
+    document.getElementById('regForm').addEventListener('submit',(e)=>{
+      e.preventDefault(); alert('Registered (demo). Redirecting to Dashboard'); location.href='dashboard.html';
+    });
+  </script>
+</body>
+</html>

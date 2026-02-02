@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Consumption | Smart Energy Monitor</title>
+  <link rel="stylesheet" href="consumption.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo" onclick="location.href='index.html'">
+      Smart Energy Monitor
+    </div>
+    <div class="nav-actions">
+      <select id="language-select">
+        <option value="en" selected>English</option>
+        <option value="hi">हिन्दी</option>
+        <option value="mr">मराठी</option>
+      </select>
+      <button class="btn" onclick="location.href='index.html'">Home</button>
+      <button class="btn logout" onclick="logout()">Logout</button>
+    </div>
+  </header>
+
+  <!-- Main Layout -->
+  <main class="consumption-container">
+    <h1 class="page-title">Power Consumption Analysis</h1>
+
+    <!-- Summary Cards -->
+    <section class="summary-cards">
+      <div class="card fadeUp">
+        <div class="card-info">
+          <h2 id="todayUsage">12.5</h2>
+          <p>Today’s Consumption (kWh)</p>
+        </div>
+      </div>
+      <div class="card fadeUp">
+        <div class="card-info">
+          <h2 id="monthUsage">305</h2>
+          <p>This Month’s Total (kWh)</p>
+        </div>
+      </div>
+      <div class="card fadeUp">
+        <div class="card-info">
+          <h2 id="avgUsage">10.2</h2>
+          <p>Average Daily Usage</p>
+        </div>
+      </div>
+      <div class="card fadeUp">
+        <div class="card-info">
+          <h2 id="peakPower">7.8</h2>
+          <p>Peak Power (kW)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filters -->
+    <section class="filters">
+      <label for="timeFilter">View Data:</label>
+      <select id="timeFilter">
+        <option value="today">Today</option>
+        <option value="week">This Week</option>
+        <option value="month" selected>This Month</option>
+        <option value="year">This Year</option>
+      </select>
+    </section>
+
+    <!-- Charts -->
+    <section class="charts-section fadeUp">
+      <div class="chart-box">
+        <h2>Daily Power Consumption</h2>
+        <canvas id="dailyChart"></canvas>
+      </div>
+
+      <div class="chart-box">
+        <h2>Device-wise Usage</h2>
+        <canvas id="deviceChart"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <script src="consumption.js"></script>
+</body>
+</html>

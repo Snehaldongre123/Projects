@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | Smart Energy Monitor</title>
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo" onclick="location.href='index.html'">
+      Smart Energy Monitor
+    </div>
+    <div class="nav-actions">
+      <select id="language-select">
+        <option value="en" selected>English</option>
+        <option value="hi">हिन्दी</option>
+        <option value="mr">मराठी</option>
+      </select>
+      <button class="btn" onclick="location.href='index.html'">Home</button>
+      <button class="btn logout" onclick="logout()">Logout</button>
+    </div>
+  </header>
+
+  <!-- Dashboard Layout -->
+  <div class="dashboard-container">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <ul>
+        <li class="active"><i></i> <span>Dashboard</span></li>
+        <li><i></i> <span>Consumption</span></li>
+        <li><i></i> <span>Alerts</span></li>
+        <li><i></i> <span>Devices</span></li>
+        <li><i></i> <span>Bills</span></li>
+        <li><i></i> <span>Calculator</span></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <h1 class="page-title">Dashboard Overview</h1>
+
+      <!-- Summary Cards -->
+      <section class="cards">
+        <div class="card fadeUp">
+          <div class="card-icon"></div>
+          <div class="card-info">
+            <h2 id="powerUsage">245</h2>
+            <p>Power Usage (kWh)</p>
+          </div>
+        </div>
+
+        <div class="card fadeUp">
+          <div class="card-icon"></div>
+          <div class="card-info">
+            <h2 id="activeDevices">18</h2>
+            <p>Active Devices</p>
+          </div>
+        </div>
+
+        <div class="card fadeUp">
+          <div class="card-icon"></div>
+          <div class="card-info">
+            <h2 id="alertCount">3</h2>
+            <p>Active Alerts</p>
+          </div>
+        </div>
+
+        <div class="card fadeUp">
+          <div class="card-icon"></div>
+          <div class="card-info">
+            <h2 id="estBill">₹1280</h2>
+            <p>Estimated Bill</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Graph Placeholder -->
+      <section class="graph-section fadeUp">
+        <h2>Power Consumption Trends</h2>
+        <div class="graph-placeholder">
+          <p>Graph Placeholder (Chart.js will go here)</p>
+        </div>
+      </section>
+
+      <!-- Recent Alerts -->
+      <section class="alerts-section fadeUp">
+        <h2>Recent Alerts</h2>
+        <div class="alert-list">
+          <div class="alert-card">Fan Overload detected in Room 203</div>
+          <div class="alert-card">Light usage exceeded threshold (Block B)</div>
+          <div class="alert-card">High temperature alert (Sensor #5)</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

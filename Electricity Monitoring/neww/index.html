@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Smart Energy Monitor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- NAVBAR -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand" onclick="location.href='index.html'">
+        <img src="https://images.unsplash.com/photo-1509395176047-4a66953fd231?auto=format&fit=crop&w=80&q=60"
+          alt="logo" class="logo-img">
+        <div class="brand-title">
+          <div class="title-main">Smart Energy Monitor</div>
+          <div class="title-sub">Monitor • Automate • Save</div>
+        </div>
+      </div>
+
+      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+        <a href="index.html" data-key="nav-home" class="nav-link active">Home</a>
+        <a href="about.html" data-key="nav-about" class="nav-link">About</a>
+        <a href="powerplanner.html" data-key="nav-planner" class="nav-link">Power Planner</a>
+        <a href="login.html" data-key="nav-login" class="nav-link">Login</a>
+        <a href="register.html" data-key="nav-register" class="nav-link">Register</a>
+      </nav>
+
+      <div class="header-actions">
+        <select id="language-select" aria-label="Select language">
+          <option value="en" selected>English</option>
+          <option value="hi">हिन्दी</option>
+          <option value="mr">मराठी</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Ticker -->
+    <div class="ticker">
+      <div id="ticker-text">Loading latest updates…</div>
+    </div>
+  </header>
+
+  <!-- HERO (slider with 3 slides) -->
+  <section class="hero">
+    <div class="hero-viewport">
+      <div class="hero-slider" id="heroSlider">
+        <div class="slide"
+          style="background-image:url('https://images.unsplash.com/photo-1542281286-9e0a16bb7366?auto=format&fit=crop&w=1600&q=80');">
+          <div class="slide-overlay"></div>
+          <div class="slide-content">
+            <h1 data-key="hero-1-title">Monitor. Automate. Save.</h1>
+            <p data-key="hero-1-sub">Real-time energy insights that help you reduce consumption and cost.</p>
+            <a class="btn primary" href="login.html" data-key="hero-cta">Get Started</a>
+          </div>
+        </div>
+
+        <div class="slide"
+          style="background-image:url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=80');">
+          <div class="slide-overlay"></div>
+          <div class="slide-content">
+            <h1 data-key="hero-2-title">Smart Automation for Buildings</h1>
+            <p data-key="hero-2-sub">Automate devices using intelligent rules and sensor data.</p>
+            <a class="btn primary" href="powerplanner.html" data-key="hero-2-cta">Open Power Planner</a>
+          </div>
+        </div>
+
+        <div class="slide"
+          style="background-image:url('https://images.unsplash.com/photo-1509395176047-4a66953fd231?auto=format&fit=crop&w=1600&q=80');">
+          <div class="slide-overlay"></div>
+          <div class="slide-content">
+            <h1 data-key="hero-3-title">Insights & Billing</h1>
+            <p data-key="hero-3-sub">Track monthly consumption and get actionable recommendations.</p>
+            <a class="btn primary" href="consumption.html" data-key="hero-3-cta">View Consumption</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-controls" aria-hidden="false">
+      <button id="prevSlide" class="control-btn" aria-label="Previous slide">&larr;</button>
+      <button id="nextSlide" class="control-btn" aria-label="Next slide">&rarr;</button>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section class="about section" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-image">
+          <img src="https://images.unsplash.com/photo-1509395176047-4a66953fd231?auto=format&fit=crop&w=900&q=80"
+            alt="about">
+        </div>
+        <div class="about-text">
+          <h2 data-key="about-title">About Smart Energy Monitor</h2>
+          <p data-key="about-paragraph">Smart Energy Monitor provides device-level monitoring, intelligent automation,
+            and analytics to optimize energy usage for institutions and businesses. Deploy sensors, view alerts, and
+            plan power requirements using our Power Planner tool.</p>
+          <ul class="features-list">
+            <li data-key="about-feat-1">Real-time monitoring & device-level insights</li>
+            <li data-key="about-feat-2">Automated control & scheduling</li>
+            <li data-key="about-feat-3">Billing analytics & reports</li>
+            <li data-key="about-feat-4">Power Planner for room-level design</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES / SERVICES -->
+  <section class="section features" id="features">
+    <div class="container">
+      <h2 data-key="features-heading">Key Features</h2>
+      <div class="cards-grid">
+        <article class="card feature-card" data-key="ft-1">
+          <h3>Real-time Monitoring</h3>
+          <p>View device-wise consumption and historical usage trends.</p>
+        </article>
+
+        <article class="card feature-card" data-key="ft-2">
+          <h3>Smart Automation</h3>
+          <p>Define rules to switch appliances based on time, sensor values, or load.</p>
+        </article>
+
+        <article class="card feature-card" data-key="ft-3">
+          <h3>Power Planner</h3>
+          <p>Estimate required appliances and wattage for rooms using the planner.</p>
+        </article>
+
+        <article class="card feature-card" data-key="ft-4">
+          <h3>Alerts & Reports</h3>
+          <p>Get notified for high usage, sensor failures, or abnormal patterns.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- INFO PANELS (3 boxes similar to Mahavitaran layout) -->
+  <section class="section info-panels">
+    <div class="container panels-grid">
+      <div class="panel card">
+        <h3>News & Announcements</h3>
+        <ul class="news-list">
+          <li>Maintenance scheduled on 2025-11-05</li>
+          <li>New energy-saving program launched</li>
+          <li>Read our latest sustainability report</li>
+        </ul>
+        <a class="btn outline" href="about.html">More</a>
+      </div>
+
+      <div class="panel card">
+        <h3>Quick Bill Payment</h3>
+        <p>Pay your electricity bill securely using the portal.</p>
+        <a class="btn primary" href="bills.html">Pay Now</a>
+      </div>
+
+      <div class="panel card">
+        <h3>Apply for Green Energy</h3>
+        <p>Register for rooftop solar and other sustainability programs.</p>
+        <a class="btn outline" href="about.html">Apply</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>Smart Energy Monitor</strong>
+        <div>© 2025</div>
+      </div>
+      <div class="footer-links">
+        <a href="contact.html">Contact</a>
+        <a href="career.html">Career</a>
+        <a href="media.html">Media/Press</a>
+        <a href="policy.html">Policies</a>
+      </div>
+      <div class="footer-contact">
+        <div>support@smartenergymonitor.in</div>
+        <div>+91 98765 43210</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

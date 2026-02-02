@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Smart Energy Monitor - Bills</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --brand-red: #c0392b;
+            --dark-bg: #2c3e50;
+        }
+
+        h1 {
+            color: var(--dark-bg);
+            margin-bottom: 1rem;
+        }
+
+        h3 {
+            color: var(--brand-red);
+            margin-bottom: 0.8rem;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 2rem;
+        }
+
+        .form-section {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            margin-bottom: 2rem;
+        }
+
+        form label {
+            font-weight: 600;
+            color: var(--dark-bg);
+            display: block;
+            margin-top: 0.8rem;
+        }
+
+        input {
+            width: 100%;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            padding: 0.6rem;
+            margin-top: 0.3rem;
+            font-size: 0.95rem;
+            transition: 0.2s ease;
+        }
+
+        input:focus {
+            border-color: var(--brand-red);
+            box-shadow: 0 0 4px rgba(192, 57, 43, 0.3);
+            outline: none;
+        }
+
+        button {
+            background: var(--brand-red);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 0.6rem 1.3rem;
+            margin-top: 1rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.2s ease;
+        }
+
+        button:hover {
+            opacity: 0.9;
+            transform: scale(1.02);
+        }
+
+        .ghost {
+            background: #fff;
+            border: 1px solid var(--brand-red);
+            color: var(--brand-red);
+            border-radius: 6px;
+            padding: 5px 10px;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .ghost:hover {
+            background: var(--brand-red);
+            color: #fff;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        th,
+        td {
+            padding: 0.9rem;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+            font-size: 0.95rem;
+        }
+
+        th {
+            background: #f9f9f9;
+            color: var(--brand-red);
+            text-transform: uppercase;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        tr:hover {
+            background: #fff5f5;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .paid {
+            color: #27ae60;
+            font-weight: 600;
+        }
+
+        .unpaid {
+            color: #e74c3c;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">Smart Energy Monitor</div>
+        <ul class="nav-links">
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="rooms.html">Rooms</a></li>
+            <li><a href="devices.html">Devices</a></li>
+            <li><a href="sensors.html">Sensors</a></li>
+            <li><a href="consumption.html">Consumption</a></li>
+            <li><a href="alerts.html">Alerts</a></li>
+            <li><a href="bills.html" class="active">Bills</a></li>
+            <li><a href="automation.html">Automation Rules</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <h1>Electricity Bills</h1>
+
+        <div class="grid">
+            <!-- Bill Form -->
+            <section class="form-section">
+                <h3>Create Bill</h3>
+                <form id="billForm">
+                    <label>Billing Month</label>
+                    <input type="month" id="billMonth" required>
+
+                    <label>Total Units (kWh)</label>
+                    <input type="number" id="billUnits" step="0.1" required>
+
+                    <label>Rate per Unit (₹)</label>
+                    <input type="number" id="rateUnit" step="0.01" value="8.5" required>
+
+                    <button type="submit">💾 Save Bill</button>
+                </form>
+            </section>
+
+            <!-- Bills Table -->
+            <section class="form-section">
+                <h3>All Bills</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Month</th>
+                            <th>Units</th>
+                            <th>Amount (₹)</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="billsTable">
+                        <!-- JS Injected -->
+                    </tbody>
+                </table>
+            </section>
+        </div>
+    </main>
+
+    <!-- JavaScript -->
+    <script>
+        const storage = {
+            get: (key, def = []) => JSON.parse(localStorage.getItem(key)) || def,
+            set: (key, val) => localStorage.setItem(key, JSON.stringify(val)),
+            push: (key, obj) => {
+                const arr = storage.get(key);
+                arr.push(obj);
+                storage.set(key, arr);
+            }
+        };
+
+        document.getElementById('billForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const month = document.getElementById('billMonth').value;
+            const units = parseFloat(document.getElementById('billUnits').value) || 0;
+            const rate = parseFloat(document.getElementById('rateUnit').value) || 0;
+            const amount = units * rate;
+
+            storage.push('bills', { month, units, rate, amount, status: 'UNPAID', created: new Date().toLocaleString() });
+            e.target.reset();
+            loadBills();
+        });
+
+        function loadBills() {
+            const bills = storage.get('bills', []);
+            const tbody = document.getElementById('billsTable');
+            tbody.innerHTML = bills.length
+                ? ''
+                : '<tr><td colspan="5" style="color:gray;">No bills added yet.</td></tr>';
+
+            bills.forEach((b, i) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+          <td>${b.month}</td>
+          <td>${b.units}</td>
+          <td>${b.amount.toFixed(2)}</td>
+          <td class="${b.status === 'PAID' ? 'paid' : 'unpaid'}">${b.status}</td>
+          <td>
+            ${b.status === 'UNPAID'
+                        ? `<button class="ghost" onclick="payBill(${i})">✔️ Mark Paid</button>`
+                        : `<button class="ghost" onclick="deleteBill(${i})">🗑️ Delete</button>`}
+          </td>
+        `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function payBill(i) {
+            const arr = storage.get('bills', []);
+            arr[i].status = 'PAID';
+            storage.set('bills', arr);
+            loadBills();
+        }
+
+        function deleteBill(i) {
+            const arr = storage.get('bills', []);
+            arr.splice(i, 1);
+            storage.set('bills', arr);
+            loadBills();
+        }
+
+        if (!localStorage.getItem('bills')) storage.set('bills', []);
+        loadBills();
+    </script>
+</body>
+
+</html>
